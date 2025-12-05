@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet" />
+    <title>Expense Split Calculator</title>
+  </head>
+  <body class="font-poppins">
+    <div class="bg-sky-200 min-h-screen w-screen flex justify-center items-center py-4">
+      <div class="bg-white w-[90vw] flex flex-col lg:flex-row lg:h-[85vh] rounded-3xl">
+        <div class="flex-1 flex-col items-center lg:h-full lg:w-[65%] p-4 flex">
+          <h1 class="text-5xl font-bold text-blue-400 mb-7 lg-mb-12 lg:text-7xl">Bill Splitter</h1>
+          <form id="calculator-form" class="flex flex-col items-center gap-5 w-full">
+            <div class="flex flex-col gap-4 justify-center items-center w-full max-w-sm">
+              <div class="w-full text-center">
+                <label for="bill" class="block text-xl font-semibold mb-1">Total Bill</label>
+                <input
+                  type="number"
+                  id="bill"
+                  name="bill"
+                  min="0"
+                  placeholder="1250.50"
+                  required
+                  class="w-full px-4 font-semibold py-2 border-2 border-gray-300 rounded-2xl placeholder-gray-400 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" />
+              </div>
+              <div class="w-full text-center">
+                <label for="people" class="block text-xl font-semibold mb-1">Number of People</label>
+                <input
+                  type="number"
+                  id="people"
+                  name="people"
+                  min="1"
+                  placeholder="5"
+                  required
+                  class="w-full px-4 font-semibold py-2 border-2 border-gray-300 rounded-2xl placeholder-gray-400 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 w-full">
+              <input type="radio" name="tip" id="tip5" value="0.05" class="hidden peer/tip-5" />
+              <label
+                for="tip5"
+                class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold border-2 border-gray-400 rounded-xl hover:bg-white peer-checked/tip-5:hover:text-indigo-700 peer-checked/tip-5:bg-indigo-700 peer-checked/tip-5:border-indigo-700 peer-checked/tip-5:text-white transition-all duration-200"
+                >5%</label
+              >
+              <input type="radio" name="tip" id="tip10" value="0.1" class="hidden peer/tip-10" />
+              <label
+                for="tip10"
+                class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold border-2 border-gray-400 rounded-xl hover:bg-white peer-checked/tip-10:hover:text-indigo-700 peer-checked/tip-10:bg-indigo-700 peer-checked/tip-10:border-indigo-700 peer-checked/tip-10:text-white transition-all duration-200"
+                >10%</label
+              >
+              <input type="radio" name="tip" id="tip15" value="0.15" checked class="hidden peer/tip-15" />
+              <label
+                for="tip15"
+                class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold border-2 border-gray-400 rounded-xl hover:bg-white peer-checked/tip-15:hover:text-indigo-700 peer-checked/tip-15:bg-indigo-700 peer-checked/tip-15:border-indigo-700 peer-checked/tip-15:text-white transition-all duration-200"
+                >15%</label
+              >
+              <input type="radio" name="tip" id="tip20" value="0.2" class="hidden peer/tip-20" />
+              <label
+                for="tip20"
+                class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold border-2 border-gray-400 rounded-xl hover:bg-white peer-checked/tip-20:hover:text-indigo-700 peer-checked/tip-20:bg-indigo-700 peer-checked/tip-20:border-indigo-700 peer-checked/tip-20:text-white transition-all duration-200"
+                >20%</label
+              >
+              <input type="radio" name="tip" id="other" value="custom" class="hidden peer/other" />
+              <label
+                for="other"
+                class="px-4 py-2 bg-gray-200 text-gray-800 font-semibold border-2 border-gray-400 rounded-xl hover:bg-white peer-checked/other:hover:text-indigo-700 peer-checked/other:bg-indigo-700 peer-checked/other:border-indigo-700 peer-checked/other:text-white transition-all duration-200"
+                >Custom</label
+              >
+            </div>
+            <div id="custom-box" class="w-full max-w-sm text-center overflow-hidden invisible max-h-0 opacity-0 transition-all duration-500 ease-in-out">
+              <label for="custom" class="block text-xl font-semibold mb-1">Custom Tip</label>
+              <input
+                type="number"
+                name="custom"
+                id="custom"
+                min="0"
+                max="100"
+                placeholder="25"
+                class="px-4 font-semibold py-2 border-2 border-gray-300 rounded-2xl placeholder-gray-400 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" />
+            </div>
+            <div class="flex flex-col md:flex-row w-full gap-2 md:gap-5 justify-center items-center">
+              <button
+                type="submit"
+                id="calculate-btn"
+                class="cursor-pointer text-2xl font-semibold bg-green-600 hover:bg-green-400 hover:scale-110 hover:text-white transition-all duration-200 rounded-2xl min-w-[70%] md:min-w-[35%] px-4 py-1">
+                Calculate
+              </button>
+              <button
+                type="reset"
+                id="reset-btn"
+                class="cursor-pointer text-2xl font-semibold bg-red-600 hover:bg-red-500 hover:scale-110 hover:text-white transition-all duration-200 rounded-2xl min-w-[70%] md:min-w-[35%] px-4 py-1">
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+        <div
+          class="bg-amber-100 flex flex-col lg:h-full lg:w-[35%] rounded-b-3xl lg:rounded-bl-none lg:rounded-r-3xl p-4">
+          <h1 class="text-5xl font-bold self-center text-purple-400 lg:text-7xl">Summary</h1>
+          <div class="flex flex-col gap-2 lg:gap-5 mt-3 lg:mt-7">
+            <p class="text-2xl">Total Tip: <span id="total-tip" class="font-semibold">₹0.00</span></p>
+            <p class="text-2xl">Grand Total Bill: <span id="total-bill" class="font-semibold">₹0.00</span></p>
+            <p class="text-2xl">Bill per Person:</p>
+            <h3
+              class="font-bold text-5xl md:text-7xl self-center pb-2 w-full text-center break-all"
+              id="result">
+              ₹0.00
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
